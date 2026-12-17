@@ -152,6 +152,7 @@ class WSService extends TheService {
         console.log('[WSService] setToken called, token length:', token?.length, 'old _ws was:', this._ws ? 'connected' : 'null');
         this.token = token;
         this.apiKey = null;
+        this.customTokenName = null;
         this._ws = null;
         return this;
     }
@@ -160,6 +161,7 @@ class WSService extends TheService {
     {
         this.apiKey = apiKey;
         this.token = null;
+        this.customTokenName = null;
         this._ws = null;
         return this;
     }
@@ -177,6 +179,7 @@ class WSService extends TheService {
     {
         this.apiKey = null;
         this.token = null;
+        this.customTokenName = null;
         this._ws = null;
         return this;
     }
@@ -242,7 +245,6 @@ class WSService extends TheService {
     }
 
     public sendMessage<T>(gate: string, method: string, msg: T): void {
-        console.log('[WSService] sendMessage called, gate:', gate, 'method:', method, 'isActive:', this.isActive(), 'hasSocket:', !!this._ws);
         if(!this.isActive()){
             console.log('[WSService] sendMessage - not active, calling init()');
             this.init();
